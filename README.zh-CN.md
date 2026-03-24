@@ -6,6 +6,8 @@
 
 语言版本：[English](README.md)
 
+当前分支是面向 macOS 的版本。如果你想直接使用这里的配置，请克隆 `mac` 分支。
+
 ## 运行环境
 
 - macOS
@@ -21,10 +23,10 @@ chsh -s "$(which zsh)"
 
 ## 安装
 
-先克隆这个 fork：
+先克隆 macOS 分支：
 
 ```bash
-git clone git@github.com:HeZ2z/dotfiles.git ~/dotfiles
+git clone -b mac git@github.com:HeZ2z/dotfiles.git ~/dotfiles
 ```
 
 安装 `rcm`：
@@ -52,7 +54,7 @@ rcup
 拉取这个 fork 的最新内容后，重新执行一次 `rcup`：
 
 ```bash
-git -C ~/dotfiles pull --ff-only
+git -C ~/dotfiles pull --ff-only origin mac
 rcup
 ```
 

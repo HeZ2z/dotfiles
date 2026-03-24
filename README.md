@@ -6,6 +6,8 @@ This repository is my fork of [thoughtbot/dotfiles](https://github.com/thoughtbo
 
 Languages: [中文](README.zh-CN.md)
 
+This branch is the macOS-focused version of the repository. Clone the `mac` branch if you want the setup described here.
+
 ## Requirements
 
 - macOS
@@ -21,10 +23,10 @@ chsh -s "$(which zsh)"
 
 ## Install
 
-Clone this fork:
+Clone the macOS branch:
 
 ```bash
-git clone git@github.com:HeZ2z/dotfiles.git ~/dotfiles
+git clone -b mac git@github.com:HeZ2z/dotfiles.git ~/dotfiles
 ```
 
 Install `rcm`:
@@ -52,7 +54,7 @@ rcup
 Pull the latest changes from this fork and relink:
 
 ```bash
-git -C ~/dotfiles pull --ff-only
+git -C ~/dotfiles pull --ff-only origin mac
 rcup
 ```
 
