@@ -14,7 +14,6 @@ This branch is the Ubuntu-focused version of the repository. Clone the `ubuntu` 
 - `zsh` as the login shell
 - `git`
 - [rcm](https://github.com/thoughtbot/rcm)
-- Optional: Homebrew on Linux if you want `brew`-managed tooling
 
 Install the base packages you will usually need:
 
@@ -46,12 +45,6 @@ sudo apt update
 sudo apt install -y rcm
 ```
 
-If you already use Homebrew on Linux:
-
-```bash
-brew install rcm
-```
-
 If you prefer building from source:
 
 ```bash
@@ -76,6 +69,12 @@ rcup
 ```
 
 `rcup` creates symlinks for the files in this repository. The included `rcrc` excludes repository documentation and gives precedence to files in `~/dotfiles-local`.
+
+## Migration
+
+- The Ubuntu branch no longer initializes Homebrew or Linuxbrew paths.
+- `asdf` is loaded only from `~/.asdf/asdf.sh`.
+- If your previous setup depended on Linuxbrew/Homebrew for `asdf`, `node`, `python`, `ruby`, or other tool shims, move that setup to `~/.asdf` or switch to Ubuntu-native package paths before using this branch.
 
 ## Update
 
@@ -128,9 +127,9 @@ Example `~/dotfiles-local/gitconfig.local`:
 
 ## Ubuntu Notes
 
-- `zprofile` auto-detects `brew` if it is already on `PATH`
-- Linuxbrew locations under `$HOME/.linuxbrew` and `/home/linuxbrew/.linuxbrew` are supported
-- `zshrc` does not depend on the macOS-only `/opt/homebrew` path
+- `~/.local/bin` is included in the default shell PATH
+- `asdf` is loaded from `~/.asdf/asdf.sh` when present
+- The Ubuntu branch uses standard Ubuntu-oriented shell and package workflows
 
 ## What's Included
 

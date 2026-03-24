@@ -14,7 +14,6 @@
 - 登录 shell 使用 `zsh`
 - `git`
 - [rcm](https://github.com/thoughtbot/rcm)
-- 可选：[Homebrew on Linux](https://brew.sh/)；如果你习惯用 `brew` 管理工具，这个仓库会自动识别
 
 通常先安装这些基础工具：
 
@@ -37,19 +36,13 @@ chsh -s "$(which zsh)"
 git clone -b ubuntu git@github.com:HeZ2z/dotfiles.git ~/dotfiles
 ```
 
-接下来安装 `rcm`。下面给三种方式。
+接下来安装 `rcm`。
 
 在较新的 Ubuntu 上，优先推荐直接使用 `apt`：
 
 ```bash
 sudo apt update
 sudo apt install -y rcm
-```
-
-如果你已经在 Ubuntu 上使用 Homebrew，也可以直接执行：
-
-```bash
-brew install rcm
 ```
 
 如果你更倾向于源码安装，也可以执行：
@@ -76,6 +69,12 @@ rcup
 ```
 
 仓库内自带的 `rcrc` 会排除仓库说明文档，并优先使用 `~/dotfiles-local` 里的个人覆盖配置。
+
+## 迁移说明
+
+- 这个 Ubuntu 分支不再初始化 Homebrew 或 Linuxbrew 的 shell 路径。
+- `asdf` 只会从 `~/.asdf/asdf.sh` 加载。
+- 如果你之前依赖 Linuxbrew/Homebrew 提供的 `asdf`、`node`、`python`、`ruby` 或其他 shim 命令，切换到这个分支前需要把相关环境迁移到 `~/.asdf`，或者改用 Ubuntu 原生包路径。
 
 ## 更新
 
@@ -128,9 +127,9 @@ alias todo='$EDITOR ~/.todo'
 
 ## Ubuntu 说明
 
-- `zprofile` 会优先识别当前 `PATH` 里的 `brew`
-- 同时兼容 `$HOME/.linuxbrew` 和 `/home/linuxbrew/.linuxbrew` 这两种常见 Linuxbrew 安装路径
-- `zshrc` 已移除对 macOS 专用 `/opt/homebrew` 路径的硬编码依赖
+- 默认 shell PATH 会包含 `~/.local/bin`
+- 如果存在 `~/.asdf/asdf.sh`，会自动加载 `asdf`
+- 这个 Ubuntu 分支使用标准的 Ubuntu shell 与包管理工作流
 
 ## 仓库内容
 
