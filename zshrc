@@ -43,3 +43,5 @@ export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 
 # aliases
 [[ -f ~/.aliases ]] && source ~/.aliases
+
+. "$HOME/.local/bin/env"
