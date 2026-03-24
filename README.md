@@ -37,10 +37,30 @@ Clone the Ubuntu branch:
 git clone -b ubuntu git@github.com:HeZ2z/dotfiles.git ~/dotfiles
 ```
 
-Install `rcm` using your preferred method. If you already use Homebrew on Linux:
+Install `rcm` using one of these methods.
+
+Preferred on modern Ubuntu:
+
+```bash
+sudo apt update
+sudo apt install -y rcm
+```
+
+If you already use Homebrew on Linux:
 
 ```bash
 brew install rcm
+```
+
+If you prefer building from source:
+
+```bash
+curl -LO https://thoughtbot.github.io/rcm/dist/rcm-1.3.4.tar.gz
+tar -xvf rcm-1.3.4.tar.gz
+cd rcm-1.3.4
+./configure
+make
+sudo make install
 ```
 
 Install the dotfiles:

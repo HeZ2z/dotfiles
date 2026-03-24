@@ -37,10 +37,30 @@ chsh -s "$(which zsh)"
 git clone -b ubuntu git@github.com:HeZ2z/dotfiles.git ~/dotfiles
 ```
 
-再按你自己的方式安装 `rcm`。如果你已经在 Ubuntu 上使用 Homebrew，可以直接执行：
+接下来安装 `rcm`。下面给三种方式。
+
+在较新的 Ubuntu 上，优先推荐直接使用 `apt`：
+
+```bash
+sudo apt update
+sudo apt install -y rcm
+```
+
+如果你已经在 Ubuntu 上使用 Homebrew，也可以直接执行：
 
 ```bash
 brew install rcm
+```
+
+如果你更倾向于源码安装，也可以执行：
+
+```bash
+curl -LO https://thoughtbot.github.io/rcm/dist/rcm-1.3.4.tar.gz
+tar -xvf rcm-1.3.4.tar.gz
+cd rcm-1.3.4
+./configure
+make
+sudo make install
 ```
 
 安装 dotfiles：
