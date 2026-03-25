@@ -9,14 +9,17 @@ shift
 replace_with="$1"
 shift
 
-if command -v rg &>/dev/null ; then
-  items=$(rg -l --color never "$find_this" "$@")
-else
-  items=$(ag -l --nocolor "$find_this" "$@")
-fi
-
 temp="${TMPDIR:-/tmp}/replace_temp_file.$$"
-IFS=$'\n'
-for item in $items; do
-  sed "s/$find_this/$replace_with/g" "$item" > "$temp" && mv "$temp" "$item"
-done
+
+replace_in_items() {
+  while IFS= read -r item; do
+    [ -n "$item" ] || continue
+    sed "s/$find_this/$replace_with/g" "$item" > "$temp" && mv "$temp" "$item"
+  done
+}
+
+if command -v rg >/dev/null 2>&1; then
+  rg -l --color never "$find_this" "$@" | replace_in_items
+else
+  ag -l --nocolor "$find_this" "$@" | replace_in_items
+fi

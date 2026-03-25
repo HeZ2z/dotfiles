@@ -9,8 +9,10 @@ function! ReindexCtags()
 
   if filereadable(expand(l:ctags_hook_path))
     exec '!'. l:ctags_hook_file
-  else
+  elseif executable('ctags')
     exec "!ctags -R ."
+  else
+    echo "ctags is not installed"
   endif
 endfunction
 
