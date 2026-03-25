@@ -19,7 +19,7 @@
 
 ```bash
 sudo apt update
-sudo apt install -y git zsh curl
+sudo apt install -y git zsh
 ```
 
 如果还没有把 `zsh` 设为登录 shell，可以先执行：
@@ -36,24 +36,11 @@ chsh -s "$(which zsh)"
 git clone -b ubuntu git@github.com:HeZ2z/dotfiles.git ~/dotfiles
 ```
 
-接下来安装 `rcm`。
-
-在较新的 Ubuntu 上，优先推荐直接使用 `apt`：
+接下来安装 `rcm`：
 
 ```bash
 sudo apt update
 sudo apt install -y rcm
-```
-
-如果你更倾向于源码安装，也可以执行：
-
-```bash
-curl -LO https://thoughtbot.github.io/rcm/dist/rcm-1.3.4.tar.gz
-tar -xvf rcm-1.3.4.tar.gz
-cd rcm-1.3.4
-./configure
-make
-sudo make install
 ```
 
 安装 dotfiles：
@@ -104,17 +91,15 @@ mkdir -p ~/dotfiles-local
 - `~/dotfiles-local/aliases.local`
 - `~/dotfiles-local/gitconfig.local`
 - `~/dotfiles-local/git_template.local/*`
-- `~/dotfiles-local/psqlrc.local`
 - `~/dotfiles-local/tmux.conf.local`
 - `~/dotfiles-local/vimrc.local`
-- `~/dotfiles-local/vimrc.bundles.local`
 - `~/dotfiles-local/zshrc.local`
 - `~/dotfiles-local/zsh/configs/*`
 
 `~/dotfiles-local/aliases.local` 示例：
 
 ```bash
-alias todo='$EDITOR ~/.todo'
+alias gs='git status -sb'
 ```
 
 `~/dotfiles-local/gitconfig.local` 示例：
@@ -135,7 +120,7 @@ alias todo='$EDITOR ~/.todo'
 
 - 提供 `zsh` 基础配置，并支持通过 `~/.zsh/configs` 分层加载自定义脚本
 - 提供 Git 默认配置、模板目录、hooks 和常用别名支持
-- 提供基于 `vim-plug` 的 Vim 配置
+- 提供精简的 Vim 默认配置，并支持本地覆盖
 - 提供适合终端开发的 tmux 默认配置
 - 包含我日常使用的 Ruby 与 Rails 辅助配置
 

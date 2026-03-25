@@ -19,7 +19,7 @@ Install the base packages you will usually need:
 
 ```bash
 sudo apt update
-sudo apt install -y git zsh curl
+sudo apt install -y git zsh
 ```
 
 Set `zsh` as your login shell if needed:
@@ -36,24 +36,11 @@ Clone the Ubuntu branch:
 git clone -b ubuntu git@github.com:HeZ2z/dotfiles.git ~/dotfiles
 ```
 
-Install `rcm` using one of these methods.
-
-Preferred on modern Ubuntu:
+Install `rcm`:
 
 ```bash
 sudo apt update
 sudo apt install -y rcm
-```
-
-If you prefer building from source:
-
-```bash
-curl -LO https://thoughtbot.github.io/rcm/dist/rcm-1.3.4.tar.gz
-tar -xvf rcm-1.3.4.tar.gz
-cd rcm-1.3.4
-./configure
-make
-sudo make install
 ```
 
 Install the dotfiles:
@@ -104,17 +91,15 @@ Common override files:
 - `~/dotfiles-local/aliases.local`
 - `~/dotfiles-local/gitconfig.local`
 - `~/dotfiles-local/git_template.local/*`
-- `~/dotfiles-local/psqlrc.local`
 - `~/dotfiles-local/tmux.conf.local`
 - `~/dotfiles-local/vimrc.local`
-- `~/dotfiles-local/vimrc.bundles.local`
 - `~/dotfiles-local/zshrc.local`
 - `~/dotfiles-local/zsh/configs/*`
 
 Example `~/dotfiles-local/aliases.local`:
 
 ```bash
-alias todo='$EDITOR ~/.todo'
+alias gs='git status -sb'
 ```
 
 Example `~/dotfiles-local/gitconfig.local`:
@@ -135,7 +120,7 @@ Example `~/dotfiles-local/gitconfig.local`:
 
 - `zsh` setup with support for layered config in `~/.zsh/configs`
 - Git defaults, hooks, aliases, and template support
-- Vim config with plugin management through `vim-plug`
+- Vim config with basic defaults and local override support
 - tmux defaults for a cleaner terminal workflow
 - Rails and Ruby helpers used in my development setup
 
